@@ -4,7 +4,29 @@ Internal service that writes `role_permissions`. Public callers use IndexShelf. 
 
 Local port: `8084`. Database: the same PostgreSQL database as UserManagement (`roles`, `permissions`, `role_permissions`).
 
-## Assign a permission to a role
+## Docker Compose (app → Neon)
+
+```bash
+cp .env.example .env   # then edit NEON_HOST / DB_PASSWORD
+docker compose up --build
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up --build
+```
+
+This starts SystemAdmin on port `8084`. Default profile is `dev`. Stop with `docker compose down`.
+
+Production profile:
+
+```bash
+SPRING_PROFILES_ACTIVE=prod docker compose up --build
+```
+
+## Assign permissions to a role
 
 `POST http://localhost:8083/api/role-permissions` on IndexShelf (`SUPER_ADMIN` JWT).
 
