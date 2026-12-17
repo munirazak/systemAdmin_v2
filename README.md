@@ -1,0 +1,21 @@
+# SystemAdmin
+
+Internal service that writes `role_permissions`. Public callers use IndexShelf. Only a `SUPER_ADMIN` JWT is accepted there, and IndexShelf forwards the call with `X-Internal-Api-Key`.
+
+Local port: `8084`. Database: the same PostgreSQL database as UserManagement (`roles`, `permissions`, `role_permissions`).
+
+## Assign a permission to a role
+
+`POST http://localhost:8083/api/role-permissions` on IndexShelf (`SUPER_ADMIN` JWT).
+
+```json
+{"roleId": 2, "permissionIds": [1, 2]}
+```
+
+- `roleId` must already exist in `roles`.
+- Every `permissionId` must already exist in `permissions`.
+- One call assigns all of those permissions to the same role.
+- The same `roleId` can be sent again with different permission ids.
+- A pair that is already stored returns `409`, and none of the ids in that request are saved. A missing role or permission returns `404`.
+
+Role ids seeded by UserManagement: `1` SUPER_ADMIN, `2` ADMIN, `3` LIBRARIAN, `4` BORROWER.
