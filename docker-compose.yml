@@ -1,0 +1,27 @@
+# SystemAdmin against Neon PostgreSQL (no local Postgres container).
+# roles, permissions, and role_permissions are created by UserManagement.
+#
+# Required in .env (or shell env) before up:
+#   NEON_HOST=ep-....neon.tech
+#   DB_PASSWORD=...
+#
+# Profile:
+#   docker compose up --build                         → SPRING_PROFILES_ACTIVE=dev (default)
+#   SPRING_PROFILES_ACTIVE=prod docker compose up --build
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: systemadmin-app
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      PORT: "8084"
+      NEON_HOST: ${NEON_HOST}
+      DB_NAME: ${DB_NAME:-book_catalogue}
+      DB_USERNAME: ${DB_USERNAME:-neondb_owner}
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Must match IndexShelf SYSTEMADMIN_INTERNAL_API_KEY (or INTERNAL_API_KEY if shared)
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:-indexShelf-to-systemadmin-internal-key-change-me}
