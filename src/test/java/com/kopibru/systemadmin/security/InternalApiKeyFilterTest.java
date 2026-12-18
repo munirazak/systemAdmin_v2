@@ -61,4 +61,10 @@ class InternalApiKeyFilterTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.roleId").value(2));
     }
+
+    @Test
+    void assignAllToMasterAdmin_rejectsMissingApiKey() throws Exception {
+        mockMvc.perform(post("/api/role-permissions/master-admin"))
+                .andExpect(status().isUnauthorized());
+    }
 }
