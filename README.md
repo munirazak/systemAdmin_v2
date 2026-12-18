@@ -41,3 +41,9 @@ SPRING_PROFILES_ACTIVE=prod docker compose up --build
 - A pair that is already stored returns `409`, and none of the ids in that request are saved. A missing role or permission returns `404`.
 
 Role ids seeded by UserManagement: `1` SUPER_ADMIN, `2` ADMIN, `3` LIBRARIAN, `4` BORROWER.
+
+## Assign every permission to MASTER_ADMIN
+
+`POST http://localhost:8083/api/role-permissions/master-admin` on IndexShelf (`SUPER_ADMIN` JWT). No request body.
+
+The user with libraryId `MASTER_ADMIN` must already exist and have role `SUPER_ADMIN`. The call grants every row in `permissions` to that role. Permissions already stored are left in place, so the call can be repeated. Returns **200** with `libraryId`, `roleId`, `roleName`, and `permissionIds`.

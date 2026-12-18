@@ -1,5 +1,6 @@
 package com.kopibru.systemadmin.controller;
 
+import com.kopibru.systemadmin.dto.MasterAdminPermissionResponse;
 import com.kopibru.systemadmin.dto.RolePermissionRequest;
 import com.kopibru.systemadmin.dto.RolePermissionResponse;
 import com.kopibru.systemadmin.service.RolePermissionService;
@@ -38,5 +39,19 @@ public class RolePermissionController {
         log.info("Role permissions saved roleId={} permissionIds={}",
                 assigned.getRoleId(), assigned.getPermissionIds());
         return ResponseEntity.status(HttpStatus.CREATED).body(assigned);
+    }
+
+    /**
+     * Grant every permission to the initial SUPER_ADMIN whose libraryId is MASTER_ADMIN.
+     * Internal only: callers must send {@code X-Internal-Api-Key}.
+     * Public clients use IndexShelf, which allows SUPER_ADMIN only.
+     */
+    @PostMapping("/master-admin")
+    public ResponseEntity<MasterAdminPermissionResponse> assignAllToMasterAdmin() {
+        log.info("POST /api/role-permissions/master-admin");
+        MasterAdminPermissionResponse assigned = rolePermissionService.assignAllToMasterAdmin();
+        log.info("Assigned all permissions libraryId={} roleId={} count={}",
+                assigned.getLibraryId(), assigned.getRoleId(), assigned.getPermissionIds().size());
+        return ResponseEntity.ok(assigned);
     }
 }
